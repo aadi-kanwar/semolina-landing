@@ -17,15 +17,17 @@
   --line-soft: #EEF1F5;
   --line-control: #D5DAE3;
   --line-placeholder: #C5CCD8;
-  --gold: #F2B705;
-  --gold-text: #B07800;
-  /* Accessible gold for small labels (README: 5.8:1). */
-  --gold-label: #8A5D00;
-  --gold-deep: #7A5200;
-  --gold-control: #C98A00;
-  --gold-tint: #FFF4D6;
-  --gold-highlight: #FFE08A;
-  --gold-hatch: #FFF1C2;
+  /* Brand accent: #395D96 (replaces the Dialogue gold). Names kept so every use follows. */
+  --gold: #395D96;
+  --gold-text: #395D96;
+  --gold-label: #395D96; /* 6.6:1 on white */
+  --gold-deep: #2C4A7A;
+  --gold-control: #395D96;
+  --gold-tint: #E8EEF7;
+  --gold-highlight: #C9D7EE;
+  --gold-hatch: #EEF2F9;
+  /* Same hue, light enough for text on the navy surfaces. */
+  --gold-on-dark: #9DB8E3;
   --success: #16A34A;
   --success-text: #15803D;
 
@@ -71,7 +73,7 @@ code, pre { font-family: var(--font-mono); }
 .sd-row { display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; }
 .sd-av { flex: none; width: 40px; height: 40px; border-radius: var(--radius-pill); display: flex; align-items: center; justify-content: center; font: 600 12px var(--font-mono); }
 .sd-av-you { background: var(--surface-ask); color: var(--ink-ask); }
-.sd-av-mo { background: var(--gold); color: var(--ink); }
+.sd-av-mo { background: var(--gold); color: #fff; }
 .sd-ask { display: flex; gap: var(--space-3); align-items: flex-end; max-width: var(--ask-max); }
 .sd-ask .sd-bubble { background: var(--surface-ask); color: var(--ink-ask); border-radius: var(--radius-xl) var(--radius-xl) var(--radius-xl) var(--radius-xs); padding: 16px 22px; font-size: 20px; line-height: 1.4; font-weight: 500; }
 .sd-reply { display: flex; gap: var(--space-3); align-items: flex-end; justify-content: flex-end; margin: var(--space-4) 0 0 auto; max-width: var(--reply-max); }
@@ -83,7 +85,7 @@ code, pre { font-family: var(--font-mono); }
 .sd-btn-primary:hover { transform: translateY(-1px); }
 .sd-btn-secondary { background: var(--surface-card); color: var(--ink); border-color: var(--line-control); }
 .sd-btn-secondary:hover { border-color: var(--ink); }
-.sd-btn-gold { background: var(--gold); color: var(--ink); font-weight: 800; font-size: 18px; border-radius: 16px; padding: 20px 32px; }
+.sd-btn-gold { background: var(--gold); color: #fff; font-weight: 800; font-size: 18px; border-radius: 16px; padding: 20px 32px; }
 .sd-btn-sm { padding: 11px 18px; border-radius: var(--radius-sm); }
 .sd-btn-block { width: 100%; }
 
@@ -97,7 +99,7 @@ code, pre { font-family: var(--font-mono); }
 .sd-card-placeholder { background: transparent; border: 1.5px dashed var(--line-placeholder); color: var(--text-body); }
 
 .sd-eyebrow { font: 500 12px var(--font-mono); text-transform: uppercase; letter-spacing: .02em; color: var(--gold-label); }
-.sd-card-inverse .sd-eyebrow, .on-inverse .sd-eyebrow { color: var(--gold); }
+.sd-card-inverse .sd-eyebrow, .on-inverse .sd-eyebrow { color: var(--gold-on-dark); }
 .sd-pill { display: inline-flex; gap: 8px; align-items: center; font: 400 12px var(--font-mono); background: var(--gold-tint); color: var(--gold-deep); border-radius: var(--radius-pill); padding: 7px 14px; }
 .sd-pill::before { content: ""; width: 7px; height: 7px; border-radius: var(--radius-pill); background: var(--gold-control); }
 .sd-status { font: 400 12px var(--font-mono); color: var(--text-muted); }
@@ -179,7 +181,7 @@ code, pre { font-family: var(--font-mono); }
 
 /* Code block */
 .code { background: var(--surface-inverse); color: var(--text-inverse-body); border-radius: var(--radius-lg); padding: 22px 24px; font: 400 14px/1.7 var(--font-mono); overflow-x: auto; margin: 0; }
-.code .k { color: var(--gold); }
+.code .k { color: var(--gold-on-dark); }
 
 /* Dashboard */
 .dash { padding: 0; overflow: hidden; }
@@ -221,10 +223,10 @@ code, pre { font-family: var(--font-mono); }
 .plan li { display: flex; gap: 10px; color: var(--text-body); }
 .plan li::before { content: "✓"; font-family: var(--font-mono); color: var(--ink); }
 .plan.sd-card-inverse li { color: var(--text-inverse-body); }
-.plan.sd-card-inverse li::before { color: var(--gold); }
+.plan.sd-card-inverse li::before { color: var(--gold-on-dark); }
 .plan .push { margin-top: auto; padding-top: 10px; }
 .plan-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.most { font: 500 11px var(--font-mono); background: var(--gold); color: var(--ink); padding: 4px 10px; border-radius: var(--radius-pill); }
+.most { font: 500 11px var(--font-mono); background: var(--gold); color: #fff; padding: 4px 10px; border-radius: var(--radius-pill); }
 
 .compare { margin-top: var(--space-5); padding: 0; }
 .compare > summary { cursor: pointer; list-style: none; padding: 22px 26px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 18px; }
@@ -248,7 +250,7 @@ code, pre { font-family: var(--font-mono); }
 /* Arrow links */
 .arrow-link { display: inline-flex; gap: 6px; margin-top: 16px; font-weight: 600; font-size: 15px; text-decoration: none; color: var(--ink); }
 .arrow-link:hover { color: var(--gold-label); }
-.on-inverse .arrow-link { color: var(--gold); }
+.on-inverse .arrow-link { color: var(--gold-on-dark); }
 
 /* Testimonials */
 .quote { font-size: 17px; line-height: 1.55; color: var(--ink-ask); }
@@ -266,7 +268,7 @@ code, pre { font-family: var(--font-mono); }
 /* Footer */
 .footer { background: var(--surface-inverse); color: var(--text-inverse-body); border-top: 1px solid rgba(255, 255, 255, .08); padding: 56px 0 32px; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr)); gap: 32px; }
-.footer h4 { font: 500 12px var(--font-mono); text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+.footer h4 { font: 500 12px var(--font-mono); text-transform: uppercase; color: var(--gold-on-dark); margin-bottom: 14px; }
 .footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
 .footer a { text-decoration: none; color: var(--text-inverse-body); }
 .footer a:hover { color: var(--text-inverse); }
@@ -328,10 +330,10 @@ code, pre { font-family: var(--font-mono); }
 .rec-q { border: 0; padding: 0; margin: 0; }
 .rec-q legend { padding: 0; }
 .rec-result { background: var(--surface-inverse); color: var(--text-inverse); border-radius: var(--radius-xl); padding: var(--space-8); display: flex; flex-direction: column; gap: 12px; justify-content: center; }
-.rec-result .sd-eyebrow { color: var(--gold); }
+.rec-result .sd-eyebrow { color: var(--gold-on-dark); }
 .rec-result .sd-stat small { color: var(--text-inverse-muted); }
 
-.plan-gold { background: var(--gold); color: var(--ink); font-weight: 700; }
+.plan-gold { background: var(--gold); color: #fff; font-weight: 700; }
 
 .addons { margin-top: var(--space-9); padding-top: var(--space-8); border-top: 1px solid var(--line); }
 .addon { display: flex; flex-direction: column; gap: 10px; padding: 22px; }

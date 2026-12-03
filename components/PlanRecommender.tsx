@@ -58,7 +58,7 @@ export function PlanRecommender() {
           {plan.unit ? <small>{plan.unit}</small> : null}
         </p>
         <p style={{ color: "var(--text-inverse-body)", lineHeight: 1.6 }}>{why}</p>
-        <a className="sd-btn" style={{ background: "var(--gold)", color: "var(--ink)", fontWeight: 700 }} href={plan.href}>
+        <a className="sd-btn" style={{ background: "var(--gold)", color: "#fff", fontWeight: 700 }} href={plan.href}>
           {plan.cta}
         </a>
         <p className="caption" style={{ textAlign: "center", color: "var(--text-inverse-muted)" }}>
