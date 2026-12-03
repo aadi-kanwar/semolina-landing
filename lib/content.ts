@@ -26,6 +26,7 @@ export const nav = [
   { label: "Integrations", href: "#integrations" },
   { label: "Pricing", href: "#pricing" },
   { label: "FAQ", href: "#faq" },
+  { label: "Meet Mo", href: "/mo" },
 ];
 
 export const integrations = ["Shopify", "Stripe", "Slack", "Vapi", "HTML", "React", "Next.js", "JavaScript"];
@@ -369,7 +370,7 @@ export const faqs = [
 ];
 
 export const footer = [
-  { title: "Product", items: [["Features", "#features"], ["Integrations", "#integrations"], ["Pricing", "#pricing"], ["Agent marketplace", links.marketplace]] },
+  { title: "Product", items: [["Features", "#features"], ["Integrations", "#integrations"], ["Pricing", "#pricing"], ["Agent marketplace", links.marketplace], ["Meet Mo", "/mo"]] },
   { title: "Solutions", items: [["Online stores", "#who-its-for"], ["SaaS & software", "#who-its-for"], ["Service businesses", "#who-its-for"], ["Enterprise", "#who-its-for"]] },
   { title: "Resources", items: [["Blog", links.blog], ["FAQ", "#faq"], ["Book a demo", links.bookCall]] },
   { title: "Legal", items: [["Privacy policy", links.privacy], ["Terms of service", links.terms], ["Refund policy", links.refund]] },
