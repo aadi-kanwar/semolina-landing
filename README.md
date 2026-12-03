@@ -22,9 +22,16 @@ components/sections/  one file per page section
 lib/content.ts  all copy, plans, FAQ, links
 ```
 
+## SEO
+
+- Keyword-led title, description, canonical, Open Graph and Twitter tags (`app/layout.tsx`).
+- JSON-LD: Organization, SoftwareApplication (public plan prices) and FAQPage, built from the same data the page shows (`app/page.tsx`).
+- `robots.txt` and `sitemap.xml` (`app/robots.ts`, `app/sitemap.ts`).
+- One H1. Each section's H2 is Mo's reply; the mono eyebrow above names the topic.
+
 ## Open items
 
-- Testimonials sit in dashed placeholder cards until confirmed as real customers.
-- Hero says "free for 14 days" (from semolina.io) while pricing shows a free plan; pick one story.
-- Footer lists GDPR · HIPAA · ISO 27001 · SOC 2 as semolina.io does; confirm before launch.
-- Pricing and contact sections will get a UX pass later.
+- **Add-on prices:** set `price` on each item in `addOns` (`lib/content.ts`). Now `[PRICE TBC]`.
+- **Add-ons are new offers.** WhatsApp, website build, extra website/phone line and branding removal are not on semolina.io yet. Confirm each is sold before launch.
+- Testimonials and compliance badges from semolina.io were left out until verified.
+- Analytics numbers are a labelled sample workspace.

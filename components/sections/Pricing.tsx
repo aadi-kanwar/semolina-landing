@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { Dialogue } from "@/components/Dialogue";
-import { billingPoints, compare, plans, platforms } from "@/lib/content";
+import { PlanRecommender } from "@/components/PlanRecommender";
+import { addOns, compare, links, plans } from "@/lib/content";
 
 function Cell({ v }: { v: boolean | string }) {
   if (v === true) return <span className="yes" aria-label="Included">✓</span>;
@@ -12,33 +13,36 @@ export function Pricing() {
   return (
     <section id="pricing" className="container section" aria-labelledby="pricing-title">
       <Dialogue
+        eyebrow="Pricing"
         id="pricing-title"
-        ask="What does it cost? And what happens when we grow?"
-        reply="Start free. Pay when your volume does."
-        sub="One website and the chat assistant are free forever. Voice, knowledge base files, and widget customization come with a paid plan; campaigns come with Pro. Every paid plan bills monthly and can be changed or cancelled at any time."
+        ask="Which plan do I actually need?"
+        reply="Start free. Upgrade only when you need more."
+        sub="A free plan with no card required, and simple monthly plans after that. Change or cancel any time."
       />
 
-      <div className="plans proof">
+      <div className="proof">
+        <PlanRecommender />
+      </div>
+
+      <h3 className="sr-only">All plans</h3>
+      <div className="plans" style={{ marginTop: "var(--space-5)" }}>
         {plans.map((p) => (
           <article key={p.name} className={`sd-card plan${p.featured ? " sd-card-inverse" : ""}`}>
             <div className="plan-head">
-              <span className="sd-eyebrow">{p.name}</span>
+              <h4 className="sd-eyebrow" style={{ margin: 0 }}>{p.name}</h4>
               {p.featured ? <span className="most">Most popular</span> : null}
             </div>
             <div className="sd-stat">
               {p.price}
               {p.unit ? <small>{p.unit}</small> : null}
             </div>
+            <p className="caption" style={p.featured ? { color: "var(--text-inverse-muted)" } : undefined}>Best for: {p.bestFor}</p>
             <p className="body" style={p.featured ? { color: "var(--text-inverse-body)" } : undefined}>{p.blurb}</p>
             <ul>
               {p.features.map((f) => <li key={f}>{f}</li>)}
             </ul>
             <div className="push">
-              <a
-                className={`sd-btn sd-btn-block ${p.featured ? "sd-btn-gold" : "sd-btn-secondary"}`}
-                style={p.featured ? { fontSize: 15, padding: "16px 24px", borderRadius: "var(--radius-md)" } : undefined}
-                href={p.href}
-              >
+              <a className={`sd-btn sd-btn-block ${p.featured ? "plan-gold" : "sd-btn-secondary"}`} href={p.href}>
                 {p.cta}
               </a>
             </div>
@@ -47,7 +51,7 @@ export function Pricing() {
       </div>
 
       <details className="sd-card compare">
-        <summary>Compare all our plans</summary>
+        <summary>Compare every feature</summary>
         <div className="compare-scroll">
           <table className="table">
             <thead>
@@ -70,36 +74,25 @@ export function Pricing() {
         </div>
       </details>
 
-      <div className="grid-2" style={{ marginTop: "var(--space-5)" }}>
-        <div className="sd-card billing" aria-hidden="true">
-          <aside>
-            <span>Overview</span><span>Analytics</span><span>Knowledge Base</span>
-            <span className="active">Plans &amp; Billing</span><span>Marketplace</span>
-          </aside>
-          <div className="main">
-            <div className="title-xs">Plans and billing</div>
-            <p className="body-s">Your current plan, usage, and invoices — billed through Dodo Payments.</p>
-            <div className="mock-row" style={{ background: "var(--surface-sunken)" }}>
-              <span>Pro · monthly · campaigns and voice included</span><span className="tag tag-green">Active</span>
-            </div>
-            <div className="sd-row" style={{ gap: 8 }}>
-              <span className="tag">Customer portal</span><span className="tag">Invoices</span>
-            </div>
-          </div>
+      <div id="add-ons" className="addons">
+        <div className="addons-head">
+          <p className="sd-eyebrow">Add-ons</p>
+          <h3 className="title-m" style={{ marginTop: 10 }}>Need a little more? Add it to any plan.</h3>
+          <p className="body" style={{ marginTop: 10, maxWidth: 620 }}>
+            Extra channels, an extra site, or a website built for you. Pick only what your business needs.
+          </p>
         </div>
-        <div className="stack">
-          {billingPoints.map((b) => (
-            <div key={b.title} className="sd-card" style={{ padding: 22 }}>
-              <h3 className="title-xs">{b.title}</h3>
-              <p className="body-s" style={{ marginTop: 6 }}>{b.body}</p>
-            </div>
+        <div className="grid-4" style={{ marginTop: "var(--space-6)" }}>
+          {addOns.map((a) => (
+            <article key={a.name} className="sd-card addon">
+              <span className="tag tag-gold" style={{ alignSelf: "flex-start" }}>Add-on</span>
+              <h4 className="title-xs">{a.name}</h4>
+              <p className="body-s">{a.body}</p>
+              <p className="addon-price">{a.price}</p>
+              <a className="arrow-link" href={links.bookCall} style={{ marginTop: 0 }}>Ask about this add-on →</a>
+            </article>
           ))}
         </div>
-      </div>
-
-      <div className="logo-strip" style={{ marginTop: "var(--space-8)" }}>
-        <span className="sd-eyebrow">Trusted by support teams shipping on</span>
-        {platforms.map((p) => <span key={p}>{p}</span>)}
       </div>
     </section>
   );

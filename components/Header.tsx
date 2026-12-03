@@ -17,9 +17,9 @@ export function Header() {
           ))}
         </nav>
         <div className="header-actions">
-          <a className="text-link" href={links.bookCall}>Contact sales</a>
-          <a className="text-link" href={links.signIn}>Login</a>
-          <a className="sd-btn sd-btn-primary sd-btn-sm hide-sm" href={links.getStarted}>Get started free</a>
+          <a className="text-link" href={links.signIn}>Log in</a>
+          <a className="text-link" href={links.bookCall}>Book a demo</a>
+          <a className="sd-btn sd-btn-primary sd-btn-sm hide-sm" href={links.getStarted}>Start free</a>
           <button
             type="button"
             className="sd-btn sd-btn-secondary sd-btn-sm menu-btn"
@@ -35,10 +35,10 @@ export function Header() {
         {nav.map((n) => (
           <a key={n.label} href={n.href} onClick={() => setOpen(false)}>{n.label}</a>
         ))}
-        <a href={links.bookCall}>Contact sales</a>
-        <a href={links.signIn}>Login</a>
+        <a href={links.bookCall}>Book a demo</a>
+        <a href={links.signIn}>Log in</a>
         <a className="sd-btn sd-btn-primary" style={{ marginTop: 12, color: "var(--text-inverse)" }} href={links.getStarted}>
-          Get started free
+          Start free
         </a>
       </nav>
     </header>

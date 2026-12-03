@@ -311,3 +311,36 @@ code, pre { font-family: var(--font-mono); }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* ---------- v2 additions ---------- */
+.section-eyebrow { margin-bottom: var(--space-4); }
+.title-l { font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; }
+.faq-q { display: inline; font: inherit; margin: 0; }
+
+.audience { padding: 26px; }
+.audience-panel { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-8); margin-top: var(--space-6); padding-top: var(--space-6); border-top: 1px solid var(--line-soft); align-items: start; }
+.audience-panel[hidden] { display: none; }
+
+.setup-dev { margin-top: var(--space-5); display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--space-8); align-items: center; background: var(--surface-sunken); border-radius: var(--radius-2xl); padding: var(--space-8); }
+
+.recommender { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--space-5); align-items: stretch; }
+.rec-questions { display: flex; flex-direction: column; gap: 22px; }
+.rec-q { border: 0; padding: 0; margin: 0; }
+.rec-q legend { padding: 0; }
+.rec-result { background: var(--surface-inverse); color: var(--text-inverse); border-radius: var(--radius-xl); padding: var(--space-8); display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+.rec-result .sd-eyebrow { color: var(--gold); }
+.rec-result .sd-stat small { color: var(--text-inverse-muted); }
+
+.plan-gold { background: var(--gold); color: var(--ink); font-weight: 700; }
+
+.addons { margin-top: var(--space-9); padding-top: var(--space-8); border-top: 1px solid var(--line); }
+.addon { display: flex; flex-direction: column; gap: 10px; padding: 22px; }
+.addon-price { margin-top: auto; padding-top: 8px; font: 500 13px var(--font-mono); color: var(--gold-deep); }
+
+@media (max-width: 960px) {
+  .audience-panel, .setup-dev, .recommender { grid-template-columns: minmax(0, 1fr); }
+  .setup-dev { padding: var(--space-6) var(--space-4); }
+  .title-l { font-size: 28px; }
+}
+.reply-title { font: inherit; letter-spacing: inherit; margin: 0; }
+.reply-sub { font: 400 16px/1.5 var(--font-sans); letter-spacing: 0; color: var(--text-inverse-body); margin: 8px 0 0; }

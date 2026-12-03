@@ -17,19 +17,32 @@ export function Ask({ children }: { children: ReactNode }) {
 export function Reply({ children, sub, id }: { children: ReactNode; sub?: ReactNode; id?: string }) {
   return (
     <div className="sd-reply">
-      <h2 className="sd-bubble" id={id}>
-        {children}
-        {sub ? <small>{sub}</small> : null}
-      </h2>
+      <div className="sd-bubble">
+        <h2 id={id} className="reply-title">{children}</h2>
+        {sub ? <p className="reply-sub">{sub}</p> : null}
+      </div>
       <span className="sd-av sd-av-mo" aria-hidden="true">Mo</span>
     </div>
   );
 }
 
 /** Ask → Reply pair that opens every section. */
-export function Dialogue({ ask, reply, sub, id }: { ask: ReactNode; reply: ReactNode; sub?: ReactNode; id?: string }) {
+export function Dialogue({
+  ask,
+  reply,
+  sub,
+  id,
+  eyebrow,
+}: {
+  ask: ReactNode;
+  reply: ReactNode;
+  sub?: ReactNode;
+  id?: string;
+  eyebrow?: string;
+}) {
   return (
     <div>
+      {eyebrow ? <p className="sd-eyebrow section-eyebrow">{eyebrow}</p> : null}
       <Ask>{ask}</Ask>
       <Reply sub={sub} id={id}>{reply}</Reply>
     </div>

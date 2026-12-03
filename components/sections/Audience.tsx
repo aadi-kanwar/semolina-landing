@@ -1,0 +1,19 @@
+import { AudiencePicker } from "@/components/AudiencePicker";
+import { Dialogue } from "@/components/Dialogue";
+
+export function Audience() {
+  return (
+    <section id="who-its-for" className="container section" aria-labelledby="who-title">
+      <Dialogue
+        eyebrow="Who it's for"
+        id="who-title"
+        ask="Is this really for a business like mine?"
+        reply="If customers message or call you, yes."
+        sub="Online store, software company, local service business or large team: the same AI agent sets up around the way you work."
+      />
+      <div className="proof">
+        <AudiencePicker />
+      </div>
+    </section>
+  );
+}

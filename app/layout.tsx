@@ -1,10 +1,21 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { site } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Semolina — AI chat & voice support agents",
-  description:
-    "Upload your docs, paste one script tag, and Semolina answers on chat and voice — looking up real orders and invoices, and handing the thread to a human the moment it should.",
+  metadataBase: new URL(site.url),
+  title: site.title,
+  description: site.description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: site.url,
+    siteName: site.name,
+    title: site.title,
+    description: site.description,
+  },
+  twitter: { card: "summary_large_image", title: site.title, description: site.description },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#F6F7F9" };
