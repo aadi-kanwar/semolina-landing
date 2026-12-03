@@ -4,6 +4,7 @@ import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "re
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
 export type MoMove =
   | "Idle" | "Wave" | "ThumbsUp" | "Jump" | "Dance" | "Yes" | "No"
@@ -12,13 +13,9 @@ export type MoMood = "happy" | "surprised" | "sad";
 
 // Extra poses made for this page, layered on top of the model's own clips.
 // Each entry is a local rotation offset (radians, XYZ) per bone.
-export type MoPose = "Phone" | "Point" | "Present" | "Shy";
+export type MoPose = "Present" | "Shy";
 type PoseDef = Record<string, [number, number, number]>;
 export const POSES: Record<MoPose, PoseDef> = {
-  // Hand up to the side of the head, like taking a call.
-  Phone: { "Shoulder.R": [1.5, 0, 0], Head: [0, 0, -0.12] },
-  // Left arm straight out, pointing across the page.
-  Point: { "UpperArm.L": [1.5, 0, 0] },
   // Forearm held out in front, offering something.
   Present: { "LowerArm.R": [0, 0, -1.5] },
   // Both hands up to the face, a little bashful.
@@ -87,6 +84,13 @@ export const MoStage = forwardRef<MoHandle, Props>(function MoStage(
     el.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
+    const qs = new URLSearchParams(window.location.search);
+    const crease = Number(qs.get("crease")) || 1.6;
+    // Soft studio reflections so the clear coat reads like painted vinyl.
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environment = envTex;
+    scene.environmentIntensity = Number(qs.get("env") ?? 0.25);
     const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
     camera.position.set(0, 2.4, 15);
     camera.lookAt(0, 2.7, 0);
@@ -166,7 +170,7 @@ export const MoStage = forwardRef<MoHandle, Props>(function MoStage(
             const name = (mesh.material as THREE.Material).name;
             if (mats[name]) mesh.material = mats[name];
             // Smooth the faceted shell, keep crisp edges on brows, bands, cuffs and fingers.
-            mesh.geometry = toCreasedNormals(mesh.geometry, 1.05);
+            mesh.geometry = toCreasedNormals(mesh.geometry, crease);
             mesh.frustumCulled = false;
             if (mesh.morphTargetDictionary && "Sad" in mesh.morphTargetDictionary) face = mesh;
           }
@@ -290,6 +294,8 @@ export const MoStage = forwardRef<MoHandle, Props>(function MoStage(
       io.disconnect();
       window.removeEventListener("pointermove", onMove);
       renderer.domElement.removeEventListener("click", onClick);
+      envTex.dispose();
+      pmrem.dispose();
       renderer.dispose();
       el.innerHTML = "";
       api.current = null;

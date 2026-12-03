@@ -1,0 +1,17 @@
+{
+  "hello":     { "text": "Hi! I'm Mo, your Semolina agent.", "say": "Hi! I'm Mo, your Semolina agent." },
+  "learn":     { "text": "Reading your price list… done!", "say": "Reading your price list... done!" },
+  "calls":     { "text": "Ring ring? Got it!", "say": "Ring ring? Got it!" },
+  "lookups":   { "text": "Order #4821? Out for delivery today!", "say": "Order forty-eight twenty-one? Out for delivery today!" },
+  "book":      { "text": "That's where I come in!", "say": "That's where I come in!" },
+  "handoff":   { "text": "Hmm, this one's for a human.", "say": "Hmm. This one's for a human." },
+  "campaigns": { "text": "Reminder calls? On my way!", "say": "Reminder calls? On my way!" },
+  "desk":      { "text": "Customers are coming in. Watch this!", "say": "Customers are coming in. Watch this!" },
+  "hire":      { "text": "Try me free, at semolina.io!", "say": "Try me free, at semolina dot io!" },
+  "t1": { "text": "We are! Sunday hours are 10:00 to 16:00. Want the booking link?", "say": "We are! Sunday hours are ten till four. Want the booking link?" },
+  "t2": { "text": "Found it. Order #4821 is out for delivery today.", "say": "Found it. Order forty-eight twenty-one is out for delivery today." },
+  "t3": { "text": "Yes, there's free parking behind the building. Anything else?", "say": "Yes, there's free parking behind the building. Anything else?" },
+  "t4": { "text": "Absolutely! Pick any open Saturday slot with this booking link.", "say": "Absolutely! Pick any open Saturday slot with this booking link." },
+  "t5": { "text": "I can see two payments on that invoice. I've alerted billing. They'll pick this up right here.", "say": "I can see two payments on that invoice. I've alerted billing. They'll pick this up right here." },
+  "t6": { "text": "Of course. I've let the team know, and someone will take over this conversation.", "say": "Of course. I've let the team know, and someone will take over this conversation." }
+}
