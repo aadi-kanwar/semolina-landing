@@ -8,7 +8,7 @@ export function Why() {
         eyebrow="Why Semolina"
         id="why-title"
         ask="My customers hate chatbots. Why would this be any different?"
-        reply="It answers from your facts, and knows when to get you."
+        reply="An AI chatbot that answers from your facts and knows when to get you."
       />
       <div className="grid-3 proof">
         {reasons.map((r, i) => (

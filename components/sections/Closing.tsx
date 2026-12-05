@@ -30,7 +30,7 @@ export function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div>
-            <a className="logo" href="#top"><span className="logo-tile" aria-hidden="true" style={{ color: "var(--ink)" }}>S</span>Semolina</a>
+            <a className="logo" href="/"><span className="logo-tile" aria-hidden="true" style={{ color: "var(--ink)" }}>S</span>Semolina</a>
             <p className="body-s" style={{ marginTop: 14, color: "var(--text-inverse-muted)", maxWidth: 300 }}>
               {site.name} is an AI customer support agent for website chat and phone calls.
             </p>

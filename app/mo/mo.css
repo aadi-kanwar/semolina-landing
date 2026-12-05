@@ -183,3 +183,16 @@
   .mo-root *, .mo-root *::before, .mo-root *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
   .toast { opacity: 1; }
 }
+
+/* ---------- Questions about Mo ---------- */
+.mo-faq { padding: 12vh 0 4vh; }
+.mo-faq-list { margin-top: 26px; display: flex; flex-direction: column; gap: 10px; }
+.mo-faq details { border-radius: 20px; background: rgba(4, 30, 54, .45); border: 1px solid var(--glass-line); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.mo-faq summary { list-style: none; cursor: pointer; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.mo-faq summary::-webkit-details-marker { display: none; }
+.mo-faq summary::after { content: "+"; font: 600 22px var(--head); color: var(--sky); }
+.mo-faq details[open] summary::after { content: "–"; }
+.mo-faq h3 { margin: 0; font: 600 18px/1.3 var(--head); }
+.mo-faq p { margin: 0; padding: 0 20px 18px; font-size: 16px; line-height: 1.6; color: var(--ice); }
+.mo-faq a { color: #fff; font-weight: 700; }
+@media (max-width: 900px) { .mo-faq { padding: 6vh 0; } }

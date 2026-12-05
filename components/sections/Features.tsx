@@ -50,7 +50,7 @@ export function Features() {
           eyebrow="Features"
           id="features-title"
           ask="So what does it actually do all day?"
-          reply="It answers, takes action, picks up calls, and reports back."
+          reply="AI chat and phone support that answers, takes action and reports back."
           sub="Everything is included in one workspace: a knowledge base, a website chat widget, a shared inbox, AI actions, a voice agent and analytics."
         />
         <div className="grid-2 proof">
@@ -78,7 +78,7 @@ export function Features() {
           eyebrow="Analytics"
           id="analytics-title"
           ask="How will I know it's actually helping?"
-          reply="Every number you need is on one screen."
+          reply="Customer service analytics: every number on one screen."
           sub="Conversation volume, resolved rate, call success rate and campaign spend fill in from the first conversation. No tracking to set up."
         />
         <div className="sd-card dash proof">

@@ -8,7 +8,7 @@ export function Trust() {
         eyebrow="Data & security"
         id="trust-title"
         ask="Is my customers' data safe with you?"
-        reply="It stays scoped to your workspace."
+        reply="Your customer data stays scoped to your workspace."
         sub="Where your conversations live, who can see them, and who handles payments. Plain answers, no badges we haven't earned."
       />
       <div className="grid-3 proof">

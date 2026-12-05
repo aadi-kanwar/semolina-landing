@@ -6,7 +6,9 @@ export const site = {
   name: "Semolina",
   title: "Semolina — AI Customer Support Agent for Chat & Voice | Free Plan",
   description:
-    "Semolina is an AI customer support agent for your website chat and phone line. Train it on your docs, add it with one script tag, and let it look up orders and invoices and hand off to your team. Free plan, no card required.",
+    "Semolina is an AI support agent for website chat and phone calls. Trained on your docs, it checks orders and invoices and hands off to your team. Free plan.",
+  // Bump when page copy changes; used for sitemap lastmod.
+  updated: "2026-12-05",
 };
 
 export const links = {
@@ -21,11 +23,11 @@ export const links = {
 };
 
 export const nav = [
-  { label: "Who it's for", href: "#who-its-for" },
-  { label: "Features", href: "#features" },
-  { label: "Integrations", href: "#integrations" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Who it's for", href: "/#who-its-for" },
+  { label: "Features", href: "/#features" },
+  { label: "Integrations", href: "/#integrations" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "FAQ", href: "/#faq" },
   { label: "Meet Mo", href: "/mo" },
 ];
 
@@ -39,44 +41,48 @@ export type Audience = {
   body: string;
   points: string[];
   tools: string[];
+  more?: { label: string; href: string };
 };
 
 export const audiences: Audience[] = [
   {
     id: "stores",
     label: "Online stores",
-    title: "An AI support agent for your online store",
-    body: "Shoppers ask the same things every day. Semolina answers them from your live Shopify data instead of a canned reply.",
+    title: "Shopify AI support for your online store",
+    body: "Ecommerce shoppers ask the same things every day. Semolina answers them from your live Shopify data instead of a canned reply.",
     points: [
       "Tells customers where their order is",
       "Shares delivery updates as they happen",
       "Answers refund questions from your own policy",
     ],
     tools: ["Shopify", "Slack"],
+    more: { label: "AI support for Shopify stores", href: "/shopify" },
   },
   {
     id: "saas",
     label: "SaaS & software",
     title: "AI customer support for software teams",
-    body: "Billing questions eat your support queue. Semolina checks them against Stripe and passes anything unclear to a person.",
+    body: "Billing questions clog your help desk. Semolina checks them against Stripe and passes anything unclear to a person.",
     points: [
       "Looks up invoices and payment status",
       "Sends customers their invoice links",
       "Escalates anything ambiguous to your team",
     ],
     tools: ["Stripe", "Slack"],
+    more: { label: "AI support for SaaS teams", href: "/for/saas" },
   },
   {
     id: "services",
     label: "Service businesses",
-    title: "An AI phone and chat agent for service businesses",
-    body: "Clinics, salons, studios, repair shops: when you're busy with a customer, the phone still rings. Semolina picks it up.",
+    title: "An AI receptionist for service businesses",
+    body: "Clinics, salons, studios, repair shops: when you're busy with a customer, the phone still rings. Semolina answers it like an AI receptionist, and handles your website chat too.",
     points: [
       "Answers inbound calls with an AI voice agent",
       "Hands bookings off to your appointment link",
       "Runs outbound call campaigns for reminders and follow-ups",
     ],
     tools: ["Vapi"],
+    more: { label: "AI receptionist for service businesses", href: "/for/service-businesses" },
   },
   {
     id: "teams",
@@ -89,6 +95,7 @@ export const audiences: Audience[] = [
       "Security review and dedicated onboarding",
     ],
     tools: ["White label", "Custom dashboard"],
+    more: { label: "Book an Enterprise call", href: links.bookCall },
   },
 ];
 
@@ -162,14 +169,14 @@ export const features = [
   },
   {
     eyebrow: "Website chat widget",
-    title: "A chat widget that looks like your brand",
+    title: "An AI chatbot for your website, in your brand",
     body: "Change the greeting, suggested questions, colour, icon and position in a simple form with a live preview. No new release needed.",
     kind: "widget" as const,
   },
   {
     eyebrow: "Shared inbox",
     title: "Every chat and call in one inbox",
-    body: "Filter by unresolved, escalated or resolved. Step into any conversation, finish it, and mark it done.",
+    body: "Filter by unresolved, escalated or resolved. Step into any conversation as live chat, finish it, and mark it done.",
     kind: "inbox" as const,
   },
   {
@@ -343,18 +350,20 @@ export const trust = [
     title: "Secure sign-in and team roles",
     body: "Sign-in runs on Clerk with organization roles, so teammates join your workspace instead of sharing a password.",
     cta: "See plans",
-    href: "#pricing",
+    href: "/pricing",
   },
   {
     title: "We never store card details",
     body: "Payments and invoices run through Dodo Payments. Manage your plan and download invoices from your dashboard.",
     cta: "Billing questions",
-    href: "#faq",
+    href: "/pricing#billing-faq",
   },
 ];
 
 /* ---------- FAQ (also used for FAQPage structured data) ---------- */
 export const faqs = [
+  { q: "Is Semolina an AI chatbot or an AI receptionist?", a: "Both. On your website it works as an AI chatbot in a chat widget you style yourself. On the phone, the AI voice agent answers inbound calls through Vapi like an AI receptionist. Chat and calls share one knowledge base and one inbox." },
+  { q: "Is Semolina good for small businesses?", a: "Yes. The free plan covers one website with the AI chat assistant, and the $25 Hobby plan adds phone support, your own knowledge base files and widget customization. Setup is one script tag, with no developer needed." },
   { q: "What is Semolina?", a: "Semolina is an AI customer support agent for your website chat and your phone line. You train it on your own documents and website, and it answers customers, looks up orders and invoices through Shopify and Stripe, and hands the conversation to your team when a person is needed." },
   { q: "Do I need a developer to set it up?", a: "No. Going live means pasting one script tag into your site. The dashboard gives you the snippet already filled in, with versions for HTML, React, Next.js and plain JavaScript. There is no package to install and no build step." },
   { q: "Can the AI agent answer phone calls?", a: "Yes. The AI voice agent handles inbound and outbound calls through Vapi, using the same knowledge base and inbox as chat. Voice is included from the Hobby plan." },
@@ -370,8 +379,8 @@ export const faqs = [
 ];
 
 export const footer = [
-  { title: "Product", items: [["Features", "#features"], ["Integrations", "#integrations"], ["Pricing", "#pricing"], ["Agent marketplace", links.marketplace], ["Meet Mo", "/mo"]] },
-  { title: "Solutions", items: [["Online stores", "#who-its-for"], ["SaaS & software", "#who-its-for"], ["Service businesses", "#who-its-for"], ["Enterprise", "#who-its-for"]] },
-  { title: "Resources", items: [["Blog", links.blog], ["FAQ", "#faq"], ["Book a demo", links.bookCall]] },
+  { title: "Product", items: [["Features", "/#features"], ["Integrations", "/#integrations"], ["Pricing", "/pricing"], ["AI phone agent", "/ai-phone-agent"], ["Agent marketplace", links.marketplace], ["Meet Mo", "/mo"]] },
+  { title: "Solutions", items: [["Shopify stores", "/shopify"], ["SaaS & software", "/for/saas"], ["Service businesses", "/for/service-businesses"], ["Enterprise", links.bookCall]] },
+  { title: "Resources", items: [["Blog", links.blog], ["FAQ", "/#faq"], ["Book a demo", links.bookCall]] },
   { title: "Legal", items: [["Privacy policy", links.privacy], ["Terms of service", links.terms], ["Refund policy", links.refund]] },
 ];

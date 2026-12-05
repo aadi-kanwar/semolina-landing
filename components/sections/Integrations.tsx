@@ -8,7 +8,7 @@ export function Integrations() {
         eyebrow="Integrations & agent marketplace"
         id="int-title"
         ask="Will it work with the tools and website I already have?"
-        reply="Yes. Connect them in a few clicks."
+        reply="Yes. Connect Shopify, Stripe, Slack and Vapi in a few clicks."
         sub="Shopify, Stripe, Slack and Vapi connect from the dashboard. The chat widget works on any website."
       />
       <div className="grid-3 proof">

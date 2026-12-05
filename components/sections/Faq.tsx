@@ -8,7 +8,7 @@ export function Faq() {
         eyebrow="Frequently asked questions"
         id="faq-title"
         ask="Okay. What's the catch?"
-        reply="Here's the fine print. It's short."
+        reply="AI support agent FAQ: the fine print, kept short."
       />
       <div className="sd-card sd-faq proof" style={{ padding: "8px 30px" }}>
         {faqs.map((f, i) => (

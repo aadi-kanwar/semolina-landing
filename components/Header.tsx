@@ -8,7 +8,7 @@ export function Header() {
   return (
     <header className="header">
       <div className="container header-inner">
-        <a className="logo" href="#top" aria-label="Semolina home">
+        <a className="logo" href="/" aria-label="Semolina home">
           <span className="logo-tile" aria-hidden="true">S</span>Semolina
         </a>
         <nav className="nav" aria-label="Main">

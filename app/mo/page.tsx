@@ -1,20 +1,38 @@
-import type { Metadata } from "next";
 import { MoExperience } from "@/components/mo/MoExperience";
+import { moFaqs } from "@/components/mo/moContent";
+import { breadcrumbLd, faqLd, JsonLd, organizationLd, pageMeta } from "@/lib/seo";
+import { site } from "@/lib/content";
 import "./mo.css";
 
-export const metadata: Metadata = {
-  title: "Meet Mo — Semolina's AI Front Desk Agent for Chat & Calls",
+export const metadata = pageMeta({
+  path: "/mo",
+  title: "Meet Mo: Semolina's AI Front Desk Agent for Chat & Calls",
   description:
-    "Mo is Semolina's friendly AI agent. Mo answers your website chat and phone calls, looks up orders and invoices, shares your booking link, and gets your team when a person is needed. Try Mo free.",
-  alternates: { canonical: "/mo" },
-  openGraph: {
-    title: "Meet Mo — your AI front desk",
-    description: "Answers chat and calls, looks things up, books customers in, and knows when to get you.",
-    url: "https://www.semolina.io/mo",
-    images: [{ url: "/mo/mo-wave.webp", width: 400, height: 520, alt: "Mo, the Semolina agent, waving" }],
-  },
+    "Mo is Semolina's AI front desk agent: an AI receptionist that answers website chat and phone calls, looks up orders and gets your team when needed.",
+  image: "/og/mo.jpg",
+  imageAlt: "Mo, Semolina's AI front desk agent, waving",
+});
+
+const trail = [
+  { name: "Home", path: "/" },
+  { name: "Meet Mo", path: "/mo" },
+];
+
+const pageLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "Meet Mo, Semolina's AI front desk agent",
+  url: `${site.url}/mo`,
+  about: { "@id": `${site.url}/#software` },
+  publisher: { "@id": `${site.url}/#organization` },
+  primaryImageOfPage: `${site.url}/og/mo.jpg`,
 };
 
 export default function MoPage() {
-  return <MoExperience />;
+  return (
+    <>
+      <JsonLd data={[organizationLd, pageLd, faqLd(moFaqs.map(({ q, a }) => ({ q, a }))), breadcrumbLd(trail)]} />
+      <MoExperience />
+    </>
+  );
 }

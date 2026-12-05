@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MoStage, type MoHandle, type MoMood } from "./MoStage";
-import { chapters, fidgets, lineAudio, lineText, tickets, type Act, type LineId, type Ticket, type Toast } from "./moContent";
+import { chapters, fidgets, lineAudio, lineText, moFaqs, tickets, type Act, type LineId, type Ticket, type Toast } from "./moContent";
 import { links } from "@/lib/content";
 
 type FeedItem = { key: number; t: Ticket; state: "typing" | "done" };
@@ -152,7 +152,7 @@ export function MoExperience() {
             <span className="mo-kicker">{String(i + 1).padStart(2, "0")} — {c.kicker}</span>
             {i === 0 ? (
               <h1 id={`ch-${c.id}`} className="mo-h1">
-                Hi, I&apos;m <span className="mo-glow">Mo.</span>
+                Hi, I&apos;m <span className="mo-glow">Mo.</span>{" "}
                 <span className="mo-h1-sub">Your new front desk.</span>
               </h1>
             ) : (
@@ -177,6 +177,27 @@ export function MoExperience() {
           <h2 id="desk-title" className="mo-h2">Watch Mo run the front desk.</h2>
           <p className="mo-p">Customers come in on chat and on the phone. Mo handles what he can and hands the rest to your team.</p>
           <FrontDeskFeed act={act} busy={busy} />
+        </section>
+
+        <section className="mo-faq" aria-labelledby="mo-faq-title">
+          <span className="mo-kicker">Questions about Mo</span>
+          <h2 id="mo-faq-title" className="mo-h2">What can Mo, your AI front desk agent, do?</h2>
+          <div className="mo-faq-list">
+            {moFaqs.map((f, i) => (
+              <details key={f.q} open={i === 0}>
+                <summary><h3>{f.q}</h3></summary>
+                <p>
+                  {f.a}
+                  {f.link ? (
+                    <>
+                      {" "}
+                      <a href={f.link.href}>{f.link.label} →</a>
+                    </>
+                  ) : null}
+                </p>
+              </details>
+            ))}
+          </div>
         </section>
 
         <section data-chapter="hire" className={`mo-ch mo-ch-hire${active === "hire" ? " on" : ""}`} aria-labelledby="hire-title">

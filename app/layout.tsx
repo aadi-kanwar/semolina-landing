@@ -1,20 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { site } from "@/lib/content";
+import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: site.title,
-  description: site.description,
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    url: site.url,
-    siteName: site.name,
+  ...pageMeta({
+    path: "/",
     title: site.title,
     description: site.description,
-  },
-  twitter: { card: "summary_large_image", title: site.title, description: site.description },
+    image: "/og/home.png",
+    imageAlt: "Semolina: the AI support agent that knows your business",
+  }),
   robots: { index: true, follow: true },
 };
 

@@ -27,7 +27,7 @@ export const chapters: Chapter[] = [
     id: "hello",
     kicker: "Shift starts now",
     title: "Hi, I'm Mo.",
-    body: "I'm Semolina's AI agent. I look after your website chat and your phone line, answer your customers, and only call you over when it really needs a human. You keep doing what you do best.",
+    body: "I'm Semolina's AI front desk agent, an AI receptionist for your website chat and your phone line. I answer your customers, and only call you over when it really needs a human. You keep doing what you do best.",
     move: "Wave",
     toasts: [
       { icon: "●", title: "Mo is online", meta: "Website chat · Phone line", tone: "ok" },
@@ -130,4 +130,13 @@ export const fidgets: { move: Act; mood?: MoMood }[] = [
   { move: "ThumbsUp" },
   { move: "Jump", mood: "surprised" },
   { move: "Shy" },
+];
+
+// Plain answers for search and for visitors who want the facts. Links point to the detail pages.
+export const moFaqs: { q: string; a: string; link?: { label: string; href: string } }[] = [
+  { q: "What is Mo?", a: "Mo is Semolina's AI agent. Mo works your front desk on website chat and on the phone: answering customers from your own documents and website, looking things up, and handing the conversation to your team when a person is needed.", link: { label: "See how Semolina works", href: "/" } },
+  { q: "Can Mo answer phone calls?", a: "Yes. On Hobby and up, Mo answers inbound calls and makes outbound ones through Vapi, like an AI receptionist. Calls land in the same inbox as chats.", link: { label: "AI phone agent", href: "/ai-phone-agent" } },
+  { q: "Can Mo look up orders and invoices?", a: "Yes. Connect Shopify and Mo checks order details and delivery updates. Connect Stripe and Mo checks invoices and payment status, and sends the invoice link.", link: { label: "AI support for Shopify stores", href: "/shopify" } },
+  { q: "Can Mo book appointments?", a: "Mo hands bookings off to your appointment link, so customers pick a slot in the booking tool you already use.", link: { label: "AI receptionist for service businesses", href: "/for/service-businesses" } },
+  { q: "How much does Mo cost?", a: "Mo is free on website chat for one website. Phone calls start on Hobby at $25 a month, and outbound call campaigns come with Pro at $100 a month.", link: { label: "Compare plans", href: "/pricing" } },
 ];

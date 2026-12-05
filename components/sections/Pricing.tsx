@@ -16,7 +16,7 @@ export function Pricing() {
         eyebrow="Pricing"
         id="pricing-title"
         ask="Which plan do I actually need?"
-        reply="Start free. Upgrade only when you need more."
+        reply="Start free. AI customer service plans from $0 a month."
         sub="A free plan with no card required, and simple monthly plans after that. Change or cancel any time."
       />
 

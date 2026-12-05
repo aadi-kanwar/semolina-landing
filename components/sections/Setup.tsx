@@ -9,7 +9,7 @@ export function Setup() {
         eyebrow="How it works"
         id="how-title"
         ask="I don't have time for a big setup project."
-        reply="Good. Setup takes an afternoon."
+        reply="Good. Set up your AI support agent in an afternoon."
         sub="No implementation project and no consultants. Three steps in your dashboard and your AI agent is talking to real customers."
       />
       <div className="grid-3 proof">

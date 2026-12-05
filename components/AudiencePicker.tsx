@@ -38,6 +38,9 @@ export function AudiencePicker() {
             <div className="sd-row" style={{ gap: 8, marginTop: 18 }}>
               {x.tools.map((t) => <span key={t} className="tag tag-gold">{t}</span>)}
             </div>
+            {x.more ? (
+              <a className="arrow-link" href={x.more.href} style={{ display: "inline-block", marginTop: 18 }}>{x.more.label} →</a>
+            ) : null}
           </div>
           <ul className="step-list" style={{ marginTop: 0 }}>
             {x.points.map((p) => <li key={p} style={{ fontSize: 17 }}>{p}</li>)}

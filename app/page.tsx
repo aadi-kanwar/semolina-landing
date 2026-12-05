@@ -9,49 +9,16 @@ import { Pricing } from "@/components/sections/Pricing";
 import { Trust } from "@/components/sections/Trust";
 import { Faq } from "@/components/sections/Faq";
 import { Closing, Footer } from "@/components/sections/Closing";
-import { faqs, plans, site } from "@/lib/content";
+import { faqs } from "@/lib/content";
+import { faqLd, JsonLd, organizationLd, softwareLd, websiteLd } from "@/lib/seo";
 
 // Structured data mirrors visible content only (plans with public prices, FAQ).
-const jsonLd = [
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: site.name,
-    url: site.url,
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: site.name,
-    url: site.url,
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "Web",
-    description: site.description,
-    offers: plans
-      .filter((p) => p.price.startsWith("$"))
-      .map((p) => ({
-        "@type": "Offer",
-        name: p.name,
-        price: p.price.replace("$", ""),
-        priceCurrency: "USD",
-        description: p.blurb,
-      })),
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  },
-];
+const jsonLd = [organizationLd, websiteLd, softwareLd(), faqLd(faqs)];
 
 export default function Home() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
       <Header />
       <main>
         <Hero />
